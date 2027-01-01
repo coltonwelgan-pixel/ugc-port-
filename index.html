@@ -906,29 +906,6 @@
     }
 
     /* ============================================================
-       NEWSLETTER — one horizontal band
-    ============================================================ */
-    #newsletter {
-      padding: clamp(2rem, 4vw, 3rem) 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .newsletter-inner {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto;
-      align-items: center;
-      gap: 1.25rem 2.5rem;
-    }
-
-    .newsletter-sub {
-      font-size: 0.88rem;
-      color: var(--grey);
-      line-height: 1.6;
-      max-width: 52ch;
-    }
-
-    /* ============================================================
        CONTACT
     ============================================================ */
     #contact {
@@ -937,6 +914,7 @@
       padding: clamp(3.5rem, 8vw, 6rem) 0;
       background:
         radial-gradient(ellipse 60% 80% at 100% 100%, rgba(123,45,139,0.22), transparent 70%);
+      border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
 
@@ -1066,8 +1044,6 @@
       .nav-mobile-socials { display: flex !important; }
 
       .results-cards { grid-template-columns: 1fr; }
-      .newsletter-inner { grid-template-columns: 1fr; gap: 0.75rem; }
-      .newsletter-inner .btn { justify-self: start; }
       .about-grid { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); }
     }
 
@@ -1481,25 +1457,6 @@
 
     </div>
 
-  </div>
-</section>
-
-<!-- ============================================================
-     NEWSLETTER
-============================================================ -->
-<section id="newsletter">
-  <div class="container">
-    <div class="newsletter-inner fade-up">
-      <div>
-        <div class="sec-label">Newsletter</div>
-        <h2 class="sec-title">Get the Playbook.</h2>
-      </div>
-      <p class="newsletter-sub">
-        Behind-the-scenes breakdowns of what's actually working in UGC right now: hooks, formats, and the stuff brands pay for. Straight to your inbox.
-      </p>
-      <!-- REPLACE: swap this href for your Substack URL -->
-      <a href="#" target="_blank" rel="noopener" class="btn btn-ghost">Subscribe on Substack →</a>
-    </div>
   </div>
 </section>
 
