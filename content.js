@@ -39,7 +39,7 @@ window.PORTFOLIO = {
   // Set type to 'performance' or 'organic'; add a brand, industry, title, angle or verified result.
   // To add an uploaded MP4 use {src:'assets/example.mp4',poster:'assets/example.jpg',type:'performance',brand:'Brand',industry:'Health & wellness',title:'Creative title'}.
   videos: [
-    ...['1216666661','1216667040','1216668147','1216668267','1216668352','1216668460','1216669187','1216669230'].map(vimeo=>({vimeo,type:'organic',title:'Client creative'}))
+    ...['1216666661','1216667040','1216668147','1216668267','1216668352','1216668460','1216669187','1216669230'].map((vimeo,i)=>({vimeo,type:'organic',title:'Client creative',previewFrame:i<4?i:null}))
   ],
   personalVideos:[{src:'assets/personal-brand.mp4',poster:'assets/personal-poster.jpg',title:'Personal brand video'}],
   cases:[
@@ -48,5 +48,5 @@ window.PORTFOLIO = {
   ],
   testimonials:[],
   introduction:null, // Optional future intro video: {src:'assets/intro.mp4',poster:'assets/intro.jpg'}
-  venture:{status:'In development · Coming soon',title:'Good things happen in the same room.',description:'I’m building toward an events company for founders, creators and marketers. A place for real conversations, new ideas and relationships that extend beyond a screen.'}
+  venture:{status:'In development · Coming soon',title:'An events company.',description:'I want to bring founders, creators and marketers together in person. My experience in events showed me how much can come from putting the right people in a room. I’m working toward building that for myself. More soon.'}
 };

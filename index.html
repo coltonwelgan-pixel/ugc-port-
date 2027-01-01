@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Colton Welgan — Creator & Creative Strategy</title>
-<meta name="description" content="Colton Welgan is a Vancouver-based performance creator creating paid and organic brand content across wellness, fashion, lifestyle and technology.">
+<meta name="description" content="Colton Welgan is a Vancouver-based creator making performance ads and organic content for brands across wellness, fashion, lifestyle and technology.">
 <meta property="og:title" content="Colton Welgan — Creator & Creative Strategy">
-<meta property="og:description" content="Content people want to watch. Creative brands want to scale.">
+<meta property="og:description" content="Performance ads, organic content and creative strategy by Colton Welgan.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/portrait.webp">
-<meta name="theme-color" content="#101111">
+<meta name="theme-color" content="#f2efe8">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/barlow-bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/bodoni-regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="content.js" defer></script>
 <script src="site.js" defer></script>
@@ -20,10 +20,10 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="header" id="top">
   <div class="shell nav">
-    <a class="logo" href="#top" aria-label="Colton Welgan home">CW<span>.</span></a>
+    <a class="logo" href="#top" aria-label="Colton Welgan home">Colton Welgan</a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="navlinks">Menu <span>+</span></button>
     <nav id="navlinks" aria-label="Main navigation">
-      <a href="#work">Work</a><a href="#results">Results</a><a href="#process">Process</a><a href="#about">About</a><a href="#personal">Personal</a><a href="#ventures">Ventures</a>
+      <a href="#work">Work</a><a href="#results">Results</a><a href="#about">About</a><a href="#building">Ventures</a>
       <a class="nav-mobile-contact" href="#contact">Contact</a>
     </nav>
     <a class="nav-contact" href="#contact">Work with me <span aria-hidden="true">↗</span></a>
@@ -31,116 +31,123 @@
 </header>
 <main id="main">
 <section class="hero shell">
-  <div class="hero-content">
-    <p class="eyebrow"><span class="dot"></span>Independent creator · Vancouver, Canada</p>
-    <h1>COLTON<br>WELGAN<span>.</span></h1>
-    <div class="hero-line"></div>
-    <h2>Content people want to watch.<br><em>Creative brands want to scale.</em></h2>
-    <p class="hero-desc">Performance creative and organic storytelling, built around consumer psychology, attention and thoughtful strategy.</p>
-    <div class="actions"><a class="button primary" href="#contact">Work with me <span>↗</span></a><a class="button outline" href="#work">Explore my work <span>↓</span></a></div>
-    <div class="hero-stats"><div><strong data-views>7M+</strong><span>Organic views generated</span></div><div><strong data-brands-count>12+</strong><span>Brands worked with</span></div></div>
+  <div class="hero-main">
+    <div class="hero-content">
+      <p class="location">Independent creator &amp; marketer <span>—</span> Vancouver, BC</p>
+      <h1><span>Colton</span><span>Welgan.</span></h1>
+      <p class="hero-desc">I make performance ads and organic social content for brands.</p>
+      <p class="hero-detail">My background is in sales. I approach every video by understanding why someone would watch, care and ultimately buy.</p>
+      <div class="actions"><a class="button primary" href="#work">See my work <span>↗</span></a><a class="text-link" href="#contact">Work with me <span>↗</span></a></div>
+    </div>
+    <figure class="hero-portrait">
+      <img src="assets/portrait.webp" alt="Colton Welgan at an outdoor café" fetchpriority="high">
+      <button class="hero-film" id="hero-film" type="button" hidden><span class="film-thumb"><img src="assets/personal-poster.jpg" alt=""><span class="film-play" aria-hidden="true">▶</span></span><span><strong>See me on camera</strong><small>Personal film</small></span><span aria-hidden="true">↗</span></button>
+    </figure>
   </div>
-  <figure class="hero-portrait">
-    <img src="assets/portrait.webp" alt="Colton Welgan sitting at an outdoor café" fetchpriority="high">
-    <figcaption><span>Creator / Marketer / Entrepreneur</span><span>Based in Canada</span></figcaption>
-  </figure>
-</section>
-
-<section class="paper section" id="clients">
-  <div class="shell">
-    <div class="section-head compact"><h2>Brands I've<br>worked with<span>.</span></h2><p>One creative approach, across very different industries.</p></div>
-    <div id="brand-groups" class="brand-groups"></div>
+  <div class="hero-bottom">
+    <div class="hero-stat"><strong data-views>7M+</strong><span>Organic views<br>generated for brands</span></div>
+    <div class="hero-stat"><strong data-brands-count>12+</strong><span>Brand<br>partnerships</span></div>
+    <div class="hero-social"><span>Find me online</span><div id="hero-socials" class="socials"></div></div>
   </div>
 </section>
 
-<section class="section shell work" id="work">
-  <div class="section-head"><div><p class="eyebrow">Portfolio</p><h2>Selected work<span>.</span></h2></div><p>Paid performance creative and native organic storytelling. Explore the work and the thinking behind it.</p></div>
-  <div class="filter-wrap"><div id="work-filters" class="filters" role="group" aria-label="Filter videos"></div><span id="work-count" aria-live="polite"></span></div>
-  <div id="video-grid" class="video-grid"></div>
-  <div id="work-empty" class="empty" hidden><p>Request examples of this type of creative directly.</p><a class="button outline" href="#contact">Get in touch <span>↗</span></a></div>
-  <div class="center"><button id="more-work" class="button outline" type="button">View all work <span>↓</span></button></div>
+<section class="section dark" id="work">
+  <div class="shell">
+    <div class="section-head work-head"><h2>Selected <em>work.</em></h2><p>My work spans organic content, direct-response video and creative strategy.</p></div>
+    <div class="filter-wrap"><div id="work-filters" class="filters" role="group" aria-label="Filter videos"></div><span id="work-count" aria-live="polite"></span></div>
+    <div id="video-grid" class="video-grid"></div>
+    <div id="work-empty" class="empty" hidden><p>More performance creative will be added here. For examples, <a href="#contact">get in touch.</a></p></div>
+    <div class="work-more"><button id="more-work" class="button outline" type="button">View the full portfolio <span>↓</span></button></div>
+
+    <div class="clients" id="clients">
+      <div class="small-head"><h3>Brands I've worked with</h3><span>Across five industries</span></div>
+      <div id="brand-groups" class="brand-groups"></div>
+    </div>
+
+    <div class="services" id="services">
+      <h3>What I can help you with.</h3>
+      <div class="service-list">
+        <a href="#contact" data-service="Performance creative"><strong>Performance creative</strong><span>UGC ads, hooks and scripts</span><span aria-hidden="true">↗</span></a>
+        <a href="#contact" data-service="Organic brand content"><strong>Organic brand content</strong><span>Native social, storytelling and product demos</span><span aria-hidden="true">↗</span></a>
+        <a href="#contact" data-service="Creative strategy"><strong>Creative strategy</strong><span>Research, angles and creative testing</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="paper section" id="results">
+<section class="section results" id="results">
   <div class="shell">
-    <div class="section-head"><div><p class="eyebrow">Campaign results</p><h2>Creative backed<br>by results<span>.</span></h2></div><p>Real campaigns, actual organic performance and the creative decisions behind them.</p></div>
+    <div class="section-head"><h2>The numbers<br><em>behind the work.</em></h2><p>Organic campaign results, with the original analytics for reference.</p></div>
     <div id="case-grid" class="case-grid"></div>
   </div>
 </section>
 
-<section class="section shell" id="process">
-  <div class="section-head"><div><p class="eyebrow">My process</p><h2>Good creative<br>starts with <em>why.</em></h2></div><p>Before the camera turns on, I want to understand the person on the other side of the screen.</p></div>
-  <div class="process-layout">
-    <div class="process-list">
-      <article><span>01</span><div><h3>Research the consumer.</h3><p>Understand the product, competing alternatives, audience language, frustrations and real desires.</p></div></article>
-      <article><span>02</span><div><h3>Find the angle.</h3><p>Map the awareness stage, belief gap, positioning and creative hypothesis before scripting.</p></div></article>
-      <article><span>03</span><div><h3>Make it human.</h3><p>Build hooks and natural stories, then film and edit with attention, clarity and retention in mind.</p></div></article>
-      <article><span>04</span><div><h3>Learn and iterate.</h3><p>Use performance feedback to identify what worked, challenge assumptions and develop the next test.</p></div></article>
-    </div>
-    <figure class="process-image"><img src="assets/monaco.webp" loading="lazy" alt="Colton walking through the streets of Monaco"><figcaption>Curiosity comes first.</figcaption></figure>
-  </div>
-</section>
-
-<section class="section services" id="services">
+<section class="section about" id="about">
   <div class="shell">
-    <div class="section-head"><h2>How we can<br>work together<span>.</span></h2><p>From the initial concept to a finished creative ready to test.</p></div>
-    <div class="service-grid">
-      <article><h3>Performance<br>creative</h3><p>Direct-response UGC built around consumer desires, product positioning and creative testing.</p><a href="#contact" data-service="Performance creative">Discuss a project <span>↗</span></a></article>
-      <article><h3>Organic<br>brand content</h3><p>Social-first content designed to feel native, communicate real use cases and earn attention.</p><a href="#contact" data-service="Organic brand content">Discuss a project <span>↗</span></a></article>
-      <article><h3>Creative<br>strategy</h3><p>Audience research, concept development, scripts, hooks and direction for new creative tests.</p><a href="#contact" data-service="Creative strategy">Discuss a project <span>↗</span></a></article>
+    <div class="about-layout">
+      <figure class="about-photo"><img src="photo.jpg" alt="Colton Welgan in London" loading="lazy"><figcaption>London</figcaption><div id="intro-video"></div></figure>
+      <div class="about-copy">
+        <h2>I didn't come<br>from <em>marketing.</em></h2>
+        <p class="lead">I started out in construction. I thought I was going to become a carpenter.</p>
+        <p>That led me into real estate development, capital markets, sales and events. I had to cold-call, cold-email and meet people to open doors that weren't there before.</p>
+        <p>Somewhere along the way, I became fascinated by why people make decisions, what captures attention and how businesses grow. Content was a way to put all of that together.</p>
+        <p>Today I work with brands across wellness, fashion, lifestyle and technology while building my own personal brand and business.</p>
+        <div class="about-process" id="process"><h3>Before I pick up a camera</h3><p>I want to know who we're talking to, what they actually want and why they haven't bought yet. That's where I start with every script. After the video goes live, the performance tells me what to test next.</p></div>
+      </div>
+    </div>
+    <div class="photo-journal">
+      <figure><img src="assets/monaco.webp" alt="Colton walking through Monaco" loading="lazy"><figcaption>Monaco</figcaption></figure>
+      <figure><img src="assets/sydney.webp" alt="Colton running along Sydney Harbour" loading="lazy"><figcaption>Sydney</figcaption></figure>
+      <div class="journal-copy"><p>I'm still figuring a lot of it out.</p><a class="text-link" href="#building">See what I'm building <span>↗</span></a></div>
     </div>
   </div>
 </section>
 
-<section class="paper section" id="about">
-  <div class="shell about-layout">
-    <div class="about-photo"><img src="photo.jpg" alt="Colton in London" loading="lazy"><div id="intro-video"></div></div>
-    <div class="about-copy">
-      <p class="eyebrow">A little about me</p>
-      <h2>Hey,<br>I'm Colton<span>.</span></h2>
-      <p class="lead">My path into content creation wasn't exactly conventional.</p>
-      <p>I'm a Vancouver-based creator working with health and wellness, fashion, lifestyle, tech and software brands. I started out in construction, then moved through real estate development, capital markets, sales and events before finding my passion for marketing and content.</p>
-      <p>Sales taught me that understanding why someone buys is just as important as understanding what you're selling. That's the foundation of every creative I make.</p>
-      <p>I study audiences, desires, objections and the psychology behind attention. Then I turn that thinking into scripts, stories and content that feels like a real person, not a brand reading a brief.</p>
-      <p class="statement">I care just as much about how your content performs as how it looks.</p>
-      <a class="text-link" href="#contact">Let's work together <span>↗</span></a>
+<section class="section dark building" id="building">
+  <div class="shell">
+    <div class="section-head"><h2>What I'm <em>building.</em></h2><p>Content is part of the plan. It isn't the whole plan.</p></div>
+    <div class="building-layout">
+      <article class="personal-story" id="personal">
+        <div id="personal-videos" class="personal-videos"></div>
+        <div class="personal-copy">
+          <h3>My own brand.</h3>
+          <p>I talk about marketing, social media, entrepreneurship and the things I'm learning along the way.</p>
+          <div id="personal-socials" class="socials"></div>
+        </div>
+      </article>
+      <article class="venture" id="ventures">
+        <figure><img src="assets/conference.webp" alt="Colton with attendees at an earlier industry conference" loading="lazy"><figcaption>From my earlier career in events and capital markets.</figcaption></figure>
+        <div class="venture-copy">
+          <p class="venture-status" id="venture-status">In development · Coming soon</p>
+          <h3 id="venture-title">An events company.</h3>
+          <p id="venture-description"></p>
+        </div>
+      </article>
     </div>
+    <div id="testimonials" hidden><h3>Client feedback</h3><div id="testimonial-grid" class="case-grid"></div></div>
   </div>
 </section>
 
-<section class="section shell" id="personal">
-  <div class="section-head"><div><p class="eyebrow">Personal brand</p><h2>Beyond<br>the brief<span>.</span></h2></div><p>I share what I'm learning, what I'm building and the ideas that challenge how I think about attention, marketing and entrepreneurship.</p></div>
-  <div class="personal-layout">
-    <div id="personal-videos" class="personal-videos"></div>
-    <div class="personal-story">
-      <img src="assets/sydney.webp" alt="Colton running by Sydney Harbour at dusk" loading="lazy">
-      <div class="personal-links"><h3>Follow the journey.</h3><p>Marketing, social media, business and life behind the camera.</p><div id="personal-socials" class="socials"></div></div>
-    </div>
+<section class="section contact shell" id="contact">
+  <div class="contact-copy">
+    <h2>Work with <em>me.</em></h2>
+    <p>Tell me a little about your brand and what you're looking to create.</p>
+    <a class="text-link email-link" href="mailto:welgancreative@gmail.com">welgancreative@gmail.com <span>↗</span></a>
+    <div id="contact-socials" class="socials"></div>
   </div>
-</section>
-
-<section class="venture section" id="ventures">
-  <div class="shell venture-grid">
-    <div class="venture-copy"><p class="eyebrow"><span class="dot"></span><span id="venture-status">In development · Coming soon</span></p><h2 id="venture-title">Good things happen in the same room.</h2><p id="venture-description"></p><p class="venture-close">More to come.</p></div>
-    <figure><img src="assets/conference.webp" alt="Colton with attendees at an earlier industry conference" loading="lazy"><figcaption>From my time working in events and capital markets.</figcaption></figure>
-  </div>
-</section>
-<section class="paper section" id="testimonials" hidden><div class="shell"><h2>Good creative. Better partnerships.</h2><div id="testimonial-grid" class="case-grid"></div></div></section>
-
-<section class="section shell contact" id="contact">
-  <div class="contact-copy"><p class="eyebrow">Get in touch</p><h2>Let's make<br>something<br><em>that works.</em></h2><p>Tell me what you're building and what your brand needs. I'll bring the creative thinking.</p><a class="text-link email-link" href="mailto:welgancreative@gmail.com">welgancreative@gmail.com <span>↗</span></a></div>
   <form id="project-form" class="project-form">
     <div class="form-row"><label>Your name<input name="name" autocomplete="name" placeholder="Name" required></label><label>Company<input name="company" autocomplete="organization" placeholder="Brand name" required></label></div>
     <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@brand.com" required></label>
     <div class="form-row"><label>Website <small>(optional)</small><input name="website" type="url" placeholder="https://"></label><label>What do you need?<select name="service" required><option value="">Select a service</option><option>Performance creative</option><option>Organic brand content</option><option>Creative strategy</option><option>Other</option></select></label></div>
-    <label>Project details<textarea name="details" rows="4" placeholder="A bit about your goals, timing and the creative you're looking for…" required></textarea></label>
+    <label>Project details<textarea name="details" rows="3" placeholder="A bit about your goals and the work you need…" required></textarea></label>
     <button class="button primary" type="submit">Compose project email <span>↗</span></button>
-    <p class="form-note" id="form-note" aria-live="polite">Opens your email app with the project details filled in.</p>
+    <p class="form-note" id="form-note" aria-live="polite">Opens your email app with the details filled in.</p>
   </form>
 </section>
 </main>
-<footer><div class="shell footer-grid"><a class="logo" href="#top" aria-label="Back to top">CW<span>.</span></a><div><strong>Colton Welgan</strong><p>Creator &amp; creative strategy<br>Vancouver, Canada</p></div><nav aria-label="Footer navigation"><a href="#work">Work</a><a href="#results">Results</a><a href="#about">About</a><a href="#personal">Personal</a><a href="#ventures">Ventures</a><a href="#contact">Contact</a></nav><div><div id="footer-socials" class="socials"></div><p>© <span id="year">2027</span> Colton Welgan.</p></div></div></footer>
-<dialog id="proof-dialog"><button class="dialog-close" type="button" aria-label="Close analytics screenshot">×</button><img id="proof-image" alt=""></dialog>
-<noscript><p class="noscript">Enable JavaScript to view the video portfolio and campaign results. Contact Colton at <a href="mailto:welgancreative@gmail.com">welgancreative@gmail.com</a>.</p></noscript>
+<footer><div class="shell footer-grid"><a class="logo" href="#top" aria-label="Back to top">Colton Welgan</a><p>Vancouver, Canada<br>© <span id="year">2027</span></p><nav aria-label="Footer navigation"><a href="#work">Work</a><a href="#results">Results</a><a href="#about">About</a><a href="#building">Ventures</a><a href="#contact">Contact</a></nav><div id="footer-socials" class="socials"></div></div></footer>
+<dialog id="proof-dialog" aria-label="Campaign analytics"><button class="dialog-close" type="button" aria-label="Close analytics screenshot">×</button><img id="proof-image" alt=""></dialog>
+<dialog id="video-dialog" aria-labelledby="video-dialog-title"><div class="dialog-top"><strong id="video-dialog-title">Watch video</strong><button class="dialog-close" type="button" aria-label="Close video">×</button></div><div id="video-dialog-player"></div><div id="video-dialog-fallback"></div></dialog>
+<noscript><p>Enable JavaScript to view the video portfolio and campaign results. Contact Colton at <a href="mailto:welgancreative@gmail.com">welgancreative@gmail.com</a>.</p></noscript>
 </body>
 </html>
