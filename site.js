@@ -22,7 +22,35 @@ if($('#brand-groups'))d.brandGroups.forEach(g=>{const s=el('article','brand-grou
 if($('#video-grid')){
 const filters=[['all','All work'],['performance','Performance ads'],['organic','Organic content']];let active=location.hash==='#performance'?'performance':location.hash==='#organic'?'organic':'all';
 const buttons=filters.map(([value,label])=>{const b=btn(label);b.dataset.filter=value;b.addEventListener('click',()=>{active=value;render()});$('#work-filters').append(b);return b});
-function render(){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===active)));const videos=d.videos.filter(v=>active==='all'||v.type===active);$('#video-grid').replaceChildren();videos.forEach(v=>{const i=d.videos.indexOf(v);const item=el('article','video-item');if(v.poster){const shot=img(v.poster,'');shot.className='video-thumb';item.append(shot)}const play=btn('▶','play-ring');play.setAttribute('aria-label','Play '+title(v,i));play.addEventListener('click',()=>openVideo(v,i,play));const info=add(el('div'),el('strong','',title(v,i)),el('small','',v.type==='performance'?'Performance creative':'Organic content'));add(item,play,info);if(v.vimeo)item.append(link('https://vimeo.com/'+v.vimeo,'Vimeo ↗','',true));$('#video-grid').append(item)});$('#work-count').textContent=videos.length+' video'+(videos.length!==1?'s':'');$('#work-empty').hidden=videos.length!==0}
+function render(){
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===active)));
+  const videos=d.videos.filter(v=>active==='all'||v.type===active);
+  const grid=$('#video-grid');grid.replaceChildren();
+  videos.forEach(v=>{
+    const i=d.videos.indexOf(v),label=title(v,i);
+    const item=el('article','video-item'),frame=el('div','video-frame');
+    // Use the original video player, not a screenshot of an earlier embed.
+    // Each video is loaded without autoplay; native controls and fullscreen remain available.
+    if(v.vimeo){
+      const player=el('iframe');
+      player.src='https://player.vimeo.com/video/'+encodeURIComponent(v.vimeo)+'?title=0&byline=0&portrait=0&playsinline=1&autoplay=0&autopause=1';
+      player.title=label;player.loading='lazy';
+      player.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';
+      player.allowFullscreen=true;player.referrerPolicy='strict-origin-when-cross-origin';
+      frame.append(player);
+    }else if(v.src){
+      const player=el('video');player.src=v.src;player.controls=true;
+      player.playsInline=true;player.preload='metadata';if(v.poster)player.poster=v.poster;
+      player.setAttribute('aria-label',label);frame.append(player);
+    }
+    const info=add(el('div','video-caption'),add(el('div'),el('strong','',label),el('small','',v.type==='performance'?'Performance creative':'Organic content')));
+    if(v.vimeo)info.append(link('https://vimeo.com/'+v.vimeo,'Vimeo ↗','',true));
+    else if(v.src)info.append(link(v.src,'Open ↗','',true));
+    add(item,frame,info);grid.append(item);
+  });
+  $('#work-count').textContent=videos.length+' video'+(videos.length!==1?'s':'');
+  $('#work-empty').hidden=videos.length!==0;
+}
 render();if(location.hash==='#performance'||location.hash==='#organic')requestAnimationFrame(()=>$('#portfolio').scrollIntoView({block:'start'}));
 }
 const form=$('#project-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const f=new FormData(form);const body=['Name: '+f.get('name'),'Company: '+f.get('company'),'Email: '+f.get('email'),'Website: '+(f.get('website')||'Not provided'),'Service: '+f.get('service'),'','Project details:',f.get('details')].join('\n');window.location.href='mailto:'+d.email+'?subject='+encodeURIComponent('Creative project — '+f.get('company'))+'&body='+encodeURIComponent(body);$('#form-note').textContent='Your email should open with the details. Nothing has been sent yet.'});
